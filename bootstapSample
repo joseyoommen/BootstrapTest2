@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Form - Bootstrap 5 Example</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body { background: #f7f7f7; }
+    .panel {
+      background: #d9eef5; /* pale-blue panel like the screenshot */
+      border-radius: 6px;
+      padding: 18px;
+      border: 1px solid #d0e6ef;
+    }
+    .panel-header {
+      text-align: center;
+      color: #2b6b8c;
+      font-weight: 600;
+      margin-bottom: 12px;
+      letter-spacing: .6px;
+    }
+    .label-req::after {
+      content: " *";
+      color: #d9534f; /* red asterisk */
+    }
+    .search-row .form-control {
+      height: 34px;
+    }
+    .btn-go {
+      min-width: 48px;
+      padding: 4px 8px;
+    }
+    .muted-note { color: #b33131; font-size: .9rem; } /* small red text like "check" */
+    .form-left .form-check-label { margin-left: .25rem; }
+    .footer-space { height: 360px; } /* creates the big blank area below as in screenshot */
+  </style>
+</head>
+<body>
+
+<div class="container my-4">
+  <!-- Header -->
+  <div class="panel p-0">
+    <div class="panel-header py-2">
+      Header
+    </div>
+
+    <!-- Search and content row -->
+    <div class="px-3 pb-3">
+      <div class="row align-items-center mb-3 search-row">
+        <div class="col">
+          <input type="text" class="form-control" placeholder="Search" />
+        </div>
+      </div>
+
+      <div class="row">
+        <!-- LEFT COLUMN -->
+        <div class="col-lg-7">
+          <div class="panel p-3 form-left" style="background: transparent; border: 0; padding-left:0;">
+            <!-- Type radio -->
+            <div class="d-flex align-items-center mb-3">
+              <label class="me-3">Type</label>
+              <div class="form-check me-2">
+                <input class="form-check-input" type="radio" name="typeRadios" id="typeAbc" checked>
+                <label class="form-check-label" for="typeAbc">abc</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="typeRadios" id="typeXyz">
+                <label class="form-check-label" for="typeXyz">xyz</label>
+              </div>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label label-req">Category:</label>
+                <select class="form-select">
+                  <option selected>Select</option>
+                  <option>Cat 1</option>
+                  <option>Cat 2</option>
+                </select>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label label-req">Name1:</label>
+                <select class="form-select">
+                  <option selected>Select</option>
+                </select>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label label-req">Name2</label>
+                <select class="form-select">
+                  <option selected>Select</option>
+                </select>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label label-req">Name6</label>
+                <input type="text" class="form-control" value="0" />
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label label-req">Name7</label>
+                <input type="number" class="form-control" value="0" />
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label label-req">Name8</label>
+                <div>
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="yn" id="ynYes">
+                    <label class="form-check-label" for="ynYes">Yes</label>
+                  </div>
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="yn" id="ynNo" checked>
+                    <label class="form-check-label" for="ynNo">No</label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Confirm checkboxes -->
+              <div class="col-12">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="confirm1">
+                  <label class="form-check-label" for="confirm1">Confirm</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="confirm2">
+                  <label class="form-check-label" for="confirm2">Confirm2</label>
+                </div>
+              </div>
+
+              <div class="col-12 mt-2">
+                <div class="muted-note">check</div>
+              </div>
+
+              <div class="col-12 d-flex gap-2 mt-3">
+                <button class="btn btn-secondary btn-sm">button1</button>
+                <button class="btn btn-dark btn-sm">button2</button>
+              </div>
+
+            </div> <!-- end .row (inner) -->
+          </div>
+        </div> <!-- end left column -->
+
+        <!-- RIGHT COLUMN -->
+        <div class="col-lg-5">
+          <div class="ps-lg-4">
+            <div class="row align-items-center mb-3">
+              <div class="col-7">
+                <label class="form-label label-req">Number:</label>
+                <input type="text" class="form-control" placeholder="NUMBER" />
+              </div>
+              <div class="col-5 d-flex align-items-end">
+                <!-- empty to align -->
+              </div>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-8">
+                <label class="form-label label-req">Number1:</label>
+                <input type="text" class="form-control" />
+              </div>
+              <div class="col-4 d-flex align-items-end">
+                <button class="btn btn-outline-secondary btn-go">Go</button>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label">Name2</label>
+                <input class="form-control" />
+              </div>
+
+              <div class="col-12">
+                <label class="form-label">Name:</label>
+                <input class="form-control" />
+              </div>
+
+              <div class="col-12">
+                <label class="form-label">Name3</label>
+                <input class="form-control" />
+              </div>
+
+              <div class="col-12">
+                <label class="form-label label-req">Name4</label>
+                <input class="form-control" value="0" />
+              </div>
+            </div>
+
+          </div>
+        </div> <!-- end right column -->
+      </div> <!-- end main row -->
+    </div> <!-- end px-3 -->
+
+  </div> <!-- end panel -->
+
+  <!-- big blank area below like screenshot -->
+  <div class="footer-space"></div>
+</div>
+
+<!-- Bootstrap 5 JS with Popper -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
